@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ayu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#EEF2F7;--card:#fff;--ink:#16213A;--muted:#5B6783;--line:#D3DBE8;--accent:#2750D8;--on:#fff;--err:#B3261E;--ok:#17794B;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1524;--card:#17203A;--ink:#E8EEFB;--muted:#9AA7C4;--line:#2B3858;--accent:#7D9BFF;--on:#0E1524;--err:#FF8A80;--ok:#5FD39A}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.card{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:1.2rem;margin-bottom:24px}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--accent)}
+h1{font-size:1.5rem;margin:0 0 20px;text-align:center}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+input{width:100%;height:46px;padding:0 14px;margin-bottom:14px;font:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{width:100%;height:48px;border-radius:10px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.main{background:var(--accent);color:var(--on);border:0}
+.gbtn{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:disabled{opacity:.6;cursor:default}
+.link{all:unset;cursor:pointer;color:var(--accent);font-weight:700;font-size:.92rem}
+.link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;justify-content:space-between;margin:-4px 0 16px}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font-size:.9rem}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.msg{min-height:1.2em;margin:14px 0 0;font-size:.9rem;text-align:center}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.foot{margin:18px 0 0;text-align:center;color:var(--muted);font-size:.92rem}
+.who{text-align:center}
+.pic{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;display:block;object-fit:cover}
+.sub{margin:0 0 24px;color:var(--muted);word-break:break-all}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand"><span class="mark"></span>Ayu</div>
+
+  <section id="outView">
+    <h1 id="title">Log in</h1>
+    <form id="f" novalidate>
+      <label for="em">Email</label>
+      <input id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password">
+      <div class="row"><button id="forgot" class="link" type="button">Forgot password?</button></div>
+      <button id="go" class="main" type="submit">Log in</button>
+    </form>
+    <div class="or">or</div>
+    <button id="g" class="gbtn" type="button">
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+      Continue with Google
+    </button>
+    <p id="msg" class="msg" role="alert"></p>
+    <p class="foot"><span id="swText">New here?</span> <button id="sw" class="link" type="button">Create an account</button></p>
+  </section>
+
+  <section id="inView" class="who hidden">
+    <img id="pic" class="pic hidden" alt="" referrerpolicy="no-referrer">
+    <h1 id="nm"></h1>
+    <p id="uem" class="sub"></p>
+    <button id="lo" class="main" type="button">Log out</button>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+// Firebase settings for this app
+const firebaseConfig = {
+  apiKey: "AIzaSyAlRLOcO7PYbdwXUO9YEXANJpwxwXW1X5I",
+  authDomain: "upayu-80358.firebaseapp.com",
+  projectId: "upayu-80358",
+  storageBucket: "upayu-80358.firebasestorage.app",
+  messagingSenderId: "150933738713",
+  appId: "1:150933738713:web:98b2291212c985c8b91ac8"
+};
+
+const auth = getAuth(initializeApp(firebaseConfig));
+const $ = (id) => document.getElementById(id);
+let signup = false;
+
+function say(text, kind){ const m=$("msg"); m.textContent=text||""; m.className="msg "+(kind||""); }
+
+function explain(e){
+  switch(e.code){
+    case "auth/invalid-email": return "Enter a valid email, like name@example.com.";
+    case "auth/missing-password": return "Enter your password.";
+    case "auth/weak-password": return "Password must be at least 6 characters.";
+    case "auth/email-already-in-use": return "This email already has an account. Log in instead.";
+    case "auth/invalid-credential":
+    case "auth/wrong-password":
+    case "auth/user-not-found": return "Email or password is wrong.";
+    case "auth/too-many-requests": return "Too many tries. Wait a few minutes and try again.";
+    case "auth/operation-not-allowed": return "This login method isn’t turned on in Firebase yet.";
+    case "auth/popup-closed-by-user":
+    case "auth/cancelled-popup-request": return "Login was cancelled.";
+    case "auth/popup-blocked": return "Your browser blocked the login window. Allow pop-ups and try again.";
+    case "auth/unauthorized-domain": return "This site’s address isn’t added in Firebase yet. Add it under Authentication → Settings → Authorized domains.";
+    case "auth/invalid-api-key":
+    case "auth/api-key-not-valid": return "The Firebase key in this page looks wrong. Copy firebaseConfig again.";
+    default: return "That didn’t work. Please try again.";
+  }
+}
+
+function setMode(on){
+  signup = on; say("");
+  $("title").textContent = on ? "Create account" : "Log in";
+  $("go").textContent = on ? "Create account" : "Log in";
+  $("swText").textContent = on ? "Already have an account?" : "New here?";
+  $("sw").textContent = on ? "Log in" : "Create an account";
+  $("forgot").classList.toggle("hidden", on);
+  $("pw").autocomplete = on ? "new-password" : "current-password";
+}
+$("sw").addEventListener("click", () => setMode(!signup));
+
+$("f").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); say("");
+  const email = $("em").value.trim(), pass = $("pw").value;
+  if (!email) return say("Enter your email address.", "err");
+  if (!pass) return say("Enter your password.", "err");
+  $("go").disabled = true;
+  try {
+    if (signup) await createUserWithEmailAndPassword(auth, email, pass);
+    else await signInWithEmailAndPassword(auth, email, pass);
+  } catch (e) { say(explain(e), "err"); }
+  finally { $("go").disabled = false; }
+});
+
+$("forgot").addEventListener("click", async () => {
+  const email = $("em").value.trim();
+  if (!email) return say("Type your email above first, then tap Forgot password.", "err");
+  try { await sendPasswordResetEmail(auth, email); say("Password reset email sent. Check your inbox and spam folder.", "ok"); }
+  catch (e) { say(explain(e), "err"); }
+});
+
+$("g").addEventListener("click", async () => {
+  say(""); $("g").disabled = true;
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { say(explain(e), "err"); }
+  finally { $("g").disabled = false; }
+});
+
+$("lo").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, (user) => {
+  $("outView").classList.toggle("hidden", !!user);
+  $("inView").classList.toggle("hidden", !user);
+  if (user) {
+    $("nm").textContent = user.displayName || "You’re logged in";
+    $("uem").textContent = user.email || "";
+    if (user.photoURL) { $("pic").src = user.photoURL; $("pic").classList.remove("hidden"); }
+    else $("pic").classList.add("hidden");
+    $("pw").value = "";
+  }
+});
+</script>
+</body>
+</html>
